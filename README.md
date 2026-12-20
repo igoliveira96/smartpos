@@ -1,18 +1,16 @@
 # SmartPOS
 
-Backend em Kotlin, Spring Boot e Java 21, com PostgreSQL, autenticação JWT e
-observabilidade local com OpenTelemetry, Jaeger, Grafana, Loki e Alloy.
+Backend em Kotlin, Spring Boot e Java 21, com PostgreSQL, Redis e autenticação JWT.
 
 ## Executar localmente
 
-Copie `.env.example` para `.env` e preencha `DB_PASSWORD` e
-`GRAFANA_ADMIN_PASSWORD` com senhas aleatórias diferentes. Crie `.env.local` com
+Copie `.env.example` para `.env` e preencha `DB_PASSWORD` com uma senha aleatória.
+Crie `.env.local` com
 `JWT_SECRET`, gerada com `openssl rand -base64 32`.
 Mantenha esses arquivos locais, fora do Git.
 
 ```bash
-mkdir -p logs
-docker compose up -d db redis jaeger loki alloy grafana
+docker compose up -d db redis
 ./gradlew bootRun --args='--spring.profiles.active=dev'
 ```
 
@@ -21,11 +19,8 @@ fica desabilitada por padrão. Para habilitá-la apenas no ambiente local, use
 `SMARTPOS_DEV_DOCS_ENABLED=true` ao iniciar a aplicação.
 
 - API e Swagger, quando habilitado: http://localhost:8080/swagger
-- Logs no Grafana: http://localhost:3000/d/smartpos-logs/smartpos-logs
-- Traces no Jaeger: http://localhost:16686 (serviço `SmartPOS`)
 
-Use as credenciais configuradas para o Grafana antes da criação do volume.
-Consulte [observabilidade local](observability/README.md) para mais detalhes.
+Os logs da aplicação são escritos no console da IDE ou do terminal.
 
 ## Produção
 

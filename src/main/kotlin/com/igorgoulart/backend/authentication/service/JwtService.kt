@@ -2,8 +2,6 @@ package com.igorgoulart.backend.authentication.service
 
 import com.igorgoulart.backend.authentication.dto.LoginResponse
 import com.igorgoulart.backend.authentication.security.AuthenticatedUser
-import com.igorgoulart.backend.shared.observability.inSpan
-import io.micrometer.tracing.Tracer
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm
 import org.springframework.security.oauth2.jwt.JwsHeader
@@ -24,12 +22,10 @@ class JwtService(
     private val audience: String,
 
     @Value("\${security.jwt.expiration-seconds}")
-    private val expirationSeconds: Long,
-
-    private val tracer: Tracer
+    private val expirationSeconds: Long
 ) {
 
-    fun generate(user: AuthenticatedUser): LoginResponse = tracer.inSpan("auth.jwt.generate") {
+    fun generate(user: AuthenticatedUser): LoginResponse {
         val now = Instant.now()
 
         val claims = JwtClaimsSet.builder()
@@ -52,7 +48,7 @@ class JwtService(
             JwtEncoderParameters.from(header, claims)
         ).tokenValue
 
-        LoginResponse(
+        return LoginResponse(
             accessToken = token,
             expiresIn = expirationSeconds
         )

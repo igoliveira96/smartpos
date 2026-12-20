@@ -8,8 +8,6 @@ import com.igorgoulart.backend.authentication.repository.RefreshSessionRepositor
 import com.igorgoulart.backend.authentication.repository.RefreshTokenRepository
 import com.igorgoulart.backend.authentication.security.AuthenticatedUser
 import com.igorgoulart.backend.authentication.security.RefreshTokenCodec
-import com.igorgoulart.backend.shared.observability.inSpan
-import io.micrometer.tracing.Tracer
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.security.authentication.DisabledException
 import org.springframework.stereotype.Service
@@ -25,8 +23,7 @@ class RefreshTokenService(
     private val userDetailsService: CustomUserDetailsService,
     private val jwtService: JwtService,
     @Value("\${security.refresh-token.expiration-seconds}")
-    private val expirationSeconds: Long,
-    private val tracer: Tracer
+    private val expirationSeconds: Long
 ) {
 
     init {
@@ -34,7 +31,7 @@ class RefreshTokenService(
     }
 
     @Transactional
-    fun issue(user: AuthenticatedUser): TokenPairResponse = tracer.inSpan("auth.refresh.issue") {
+    fun issue(user: AuthenticatedUser): TokenPairResponse {
         if (!user.isEnabled) throw DisabledException("Invalid credentials")
 
         val session = sessionRepository.save(
@@ -44,11 +41,11 @@ class RefreshTokenService(
             )
         )
 
-        tokenPair(user, session, createToken(session))
+        return tokenPair(user, session, createToken(session))
     }
 
     @Transactional(noRollbackFor = [InvalidRefreshTokenException::class])
-    fun refresh(rawToken: String): TokenPairResponse = tracer.inSpan("auth.refresh.rotate") {
+    fun refresh(rawToken: String): TokenPairResponse {
         val hash = codec.hash(rawToken)
         val session = lockSession(hash) ?: throw InvalidRefreshTokenException()
 
@@ -72,11 +69,11 @@ class RefreshTokenService(
         }
 
         token.usedAt = now
-        tokenPair(user, session, createToken(session))
+        return tokenPair(user, session, createToken(session))
     }
 
     @Transactional
-    fun logout(rawToken: String): Unit = tracer.inSpan("auth.refresh.logout") {
+    fun logout(rawToken: String) {
         val session = lockSession(codec.hash(rawToken))
         if (session != null && session.revokedAt == null) {
             session.revokedAt = Instant.now()

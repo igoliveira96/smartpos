@@ -32,62 +32,8 @@ services:
       timeout: 3s
       retries: 10
 
-  jaeger:
-    container_name: smartpos-jaeger
-    image: cr.jaegertracing.io/jaegertracing/jaeger:2.23.0
-    ports:
-      - "127.0.0.1:16686:16686"
-      - "127.0.0.1:4318:4318"
-
-  loki:
-    container_name: smartpos-loki
-    image: grafana/loki:3.7.0
-    command: ["-config.file=/etc/loki/config.yaml"]
-    ports:
-      - "127.0.0.1:3100:3100"
-    volumes:
-      - ./observability/loki:/etc/loki:ro
-      - loki_data:/loki
-
-  alloy:
-    container_name: smartpos-alloy
-    image: grafana/alloy:v1.23.0
-    command:
-      - run
-      - --storage.path=/var/lib/alloy/data
-      - /etc/alloy/config.alloy
-    volumes:
-      - ./observability/alloy:/etc/alloy:ro
-      - ./logs:/var/log/smartpos:ro
-      - alloy_data:/var/lib/alloy/data
-    depends_on:
-      - loki
-
-  grafana:
-    container_name: smartpos-grafana
-    image: grafana/grafana:13.4.0
-    ports:
-      - "127.0.0.1:3000:3000"
-    environment:
-      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
-      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
-      GF_USERS_ALLOW_SIGN_UP: "false"
-    volumes:
-      - grafana_data:/var/lib/grafana
-      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./observability/grafana/dashboards:/etc/grafana/dashboards:ro
-    depends_on:
-      - loki
-      - jaeger
-
 volumes:
   postgres_data:
     name: smartpos_postgres_data
   redis_data:
     name: smartpos_redis_data
-  loki_data:
-    name: smartpos_loki_data
-  alloy_data:
-    name: smartpos_alloy_data
-  grafana_data:
-    name: smartpos_grafana_data
