@@ -1,10 +1,8 @@
 package com.igorgoulart.backend.authentication.service
 
 import com.igorgoulart.backend.authentication.security.AuthenticatedUser
-import com.igorgoulart.backend.shared.observability.inSpan
 import com.igorgoulart.backend.user.entity.User
 import com.igorgoulart.backend.user.repository.UserRepository
-import io.micrometer.tracing.Tracer
 import org.springframework.security.core.authority.SimpleGrantedAuthority
 import org.springframework.security.core.userdetails.UserDetailsService
 import org.springframework.security.core.userdetails.UsernameNotFoundException
@@ -14,14 +12,13 @@ import java.util.UUID
 
 @Service
 class CustomUserDetailsService(
-    private val userRepository: UserRepository,
-    private val tracer: Tracer
+    private val userRepository: UserRepository
 ) : UserDetailsService {
 
     @Transactional(readOnly = true)
     override fun loadUserByUsername(
         username: String
-    ): AuthenticatedUser = tracer.inSpan("auth.user.load") {
+    ): AuthenticatedUser {
 
         val email = username.trim().lowercase()
 
@@ -29,12 +26,12 @@ class CustomUserDetailsService(
             .findWithRolesByEmailIgnoreCase(email)
             ?: throw UsernameNotFoundException("Invalid credentials")
 
-        toAuthenticatedUser(user)
+        return toAuthenticatedUser(user)
     }
 
     @Transactional(readOnly = true)
-    fun loadById(id: UUID): AuthenticatedUser? = tracer.inSpan("auth.user.load") {
-        userRepository.findWithRolesById(id)
+    fun loadById(id: UUID): AuthenticatedUser? {
+        return userRepository.findWithRolesById(id)
             ?.let(::toAuthenticatedUser)
     }
 

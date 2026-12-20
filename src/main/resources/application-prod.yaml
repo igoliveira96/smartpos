@@ -9,7 +9,7 @@ logging:
     root: INFO
     org.hibernate.SQL: "OFF"
   pattern:
-    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%X{traceId:-}] %logger{36} - %msg%n%nopex"
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level %logger{36} - %msg%n%nopex"
 
 springdoc:
   api-docs:

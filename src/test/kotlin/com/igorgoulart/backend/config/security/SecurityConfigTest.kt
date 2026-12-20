@@ -33,7 +33,6 @@ import com.igorgoulart.backend.user.dto.UserResponse
 import com.igorgoulart.backend.user.entity.User
 import com.igorgoulart.backend.user.repository.UserRepository
 import com.igorgoulart.backend.user.service.UserService
-import io.micrometer.tracing.Tracer
 import io.mockk.Called
 import io.mockk.every
 import io.mockk.mockk
@@ -175,7 +174,6 @@ class SecurityConfigTest {
                 it.registerSingleton("userRepository", repository)
                 it.registerSingleton("refreshSessionRepository", sessionRepository)
                 it.registerSingleton("refreshTokenRepository", tokenRepository)
-                it.registerSingleton("tracer", Tracer.NOOP)
                 it.registerSingleton("roleService", roleService)
                 it.registerSingleton("permissionService", permissionService)
                 it.registerSingleton("userRoleService", userRoleService)

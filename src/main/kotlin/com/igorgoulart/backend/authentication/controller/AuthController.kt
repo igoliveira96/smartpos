@@ -14,7 +14,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses
 import io.swagger.v3.oas.annotations.security.SecurityRequirements
 import io.swagger.v3.oas.annotations.tags.Tag
 import jakarta.validation.Valid
-import org.slf4j.LoggerFactory
 import org.springframework.http.CacheControl
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.PostMapping
@@ -29,8 +28,6 @@ class AuthController(
     private val authService: AuthService,
     private val refreshTokenService: RefreshTokenService
 ) {
-
-    private val logger = LoggerFactory.getLogger(AuthController::class.java)
 
     @PostMapping("/login")
     @SecurityRequirements
@@ -66,7 +63,6 @@ class AuthController(
     fun login(
         @Valid @RequestBody request: LoginRequest
     ): ResponseEntity<TokenPairResponse> {
-        logger.info("Iniciando autenticação")
         return ResponseEntity.ok()
             .cacheControl(CacheControl.noStore())
             .body(authService.login(request))

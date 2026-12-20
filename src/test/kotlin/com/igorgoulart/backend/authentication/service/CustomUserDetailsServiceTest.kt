@@ -4,7 +4,6 @@ import com.igorgoulart.backend.authorization.entity.Permission
 import com.igorgoulart.backend.authorization.entity.Role
 import com.igorgoulart.backend.user.entity.User
 import com.igorgoulart.backend.user.repository.UserRepository
-import io.micrometer.tracing.Tracer
 import io.mockk.*
 import org.junit.jupiter.api.Test
 import org.springframework.security.core.userdetails.UsernameNotFoundException
@@ -14,7 +13,7 @@ class CustomUserDetailsServiceTest {
 
     private val repository = mockk<UserRepository>()
 
-    private val service = CustomUserDetailsService(repository, Tracer.NOOP)
+    private val service = CustomUserDetailsService(repository)
 
     private fun createUser(
         active: Boolean = true,

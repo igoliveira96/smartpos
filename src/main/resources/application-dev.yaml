@@ -9,43 +9,12 @@ spring:
       hibernate:
         format_sql: true
 
-management:
-  tracing:
-    sampling:
-      probability: 1.0
-
-  opentelemetry:
-    tracing:
-      export:
-        otlp:
-          endpoint: http://localhost:4318/v1/traces
-
-  otlp:
-    metrics:
-      export:
-        enabled: false
-
-  observations:
-    annotations:
-      enabled: true
-
 logging:
-  file:
-    name: ./logs/smartpos.log
-
-  logback:
-    rollingpolicy:
-      max-file-size: 10MB
-      max-history: 7
-      total-size-cap: 100MB
-
   level:
     org.hibernate.SQL: "OFF"
 
   pattern:
-    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%X{traceId:-}] %logger{36} - %msg%n%nopex"
-    correlation: "[traceId=%X{traceId:-} spanId=%X{spanId:-}] "
-    file: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [traceId=%X{traceId:-} spanId=%X{spanId:-}] %logger{36} - %msg%n%nopex"
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level %logger{36} - %msg%n%nopex"
 
 springdoc:
   # Responses are declared per operation to avoid unrelated errors from controller advice.
