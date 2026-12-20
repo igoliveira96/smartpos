@@ -2,20 +2,18 @@ FROM eclipse-temurin:21-jdk AS build
 
 WORKDIR /app
 
-COPY . .
+COPY gradle/ gradle/
+COPY --chmod=755 gradlew ./
+COPY build.gradle.kts settings.gradle.kts ./
+COPY src/main/ src/main/
 
-RUN chmod +x gradlew
-
-RUN ./gradlew bootJar --no-daemon
-
-RUN find build/libs -name "*.jar" ! -name "*-plain.jar" \
-    -exec cp {} /app/app.jar \;
+RUN --mount=type=cache,target=/root/.gradle ./gradlew bootJar --no-daemon
 
 FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
-COPY --from=build /app/app.jar app.jar
+COPY --from=build /app/build/libs/*.jar app.jar
 
 EXPOSE 8080
 
