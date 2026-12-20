@@ -1,0 +1,13 @@
+.git
+.gradle
+.idea
+build
+.env
+.env.*
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.key
+**/*.pem
+**/.DS_Store
+logs

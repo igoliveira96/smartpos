@@ -1,0 +1,62 @@
+spring:
+  profiles:
+    default: prod
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+  application:
+    name: SmartPOS
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      data-source-properties:
+        logServerErrorDetail: false
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      connect-timeout: 2s
+      timeout: 2s
+
+security:
+  docs:
+    enabled: false
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: backend
+    audience: backend-api
+    expiration-seconds: 900
+  refresh-token:
+    expiration-seconds: 2592000
+    cleanup-cron: "0 0 3 * * *"
+
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+    include-exception: false
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
