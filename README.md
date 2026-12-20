@@ -10,9 +10,15 @@ Crie `.env.local` com
 Mantenha esses arquivos locais, fora do Git.
 
 ```bash
-docker compose up -d db redis
+docker compose up -d --wait
 ./gradlew bootRun --args='--spring.profiles.active=dev'
 ```
+
+No Windows, use `gradlew.bat` para executar o Gradle.
+
+O PostgreSQL mantém os dados da aplicação em um volume persistente. O Redis
+armazena em memória o cache de consultas de produtos por ID, com validade de
+cinco minutos.
 
 No perfil `dev`, a API fica restrita a `127.0.0.1:8080`. A documentação Swagger
 fica desabilitada por padrão. Para habilitá-la apenas no ambiente local, use
