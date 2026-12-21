@@ -1,5 +1,6 @@
 package com.igorgoulart.backend.stock.service
 
+import com.igorgoulart.backend.assistant.dto.LowStockItem
 import com.igorgoulart.backend.shared.dto.toPageResponse
 import com.igorgoulart.backend.stock.dto.*
 import com.igorgoulart.backend.stock.entity.StockMovement
@@ -61,6 +62,14 @@ class StockService(
             StockMovement(stock = stock, type = request.type, quantity = quantity,
                 reason = request.reason.trim(), createdBy = user)
         ).toResponse()
+    }
+
+    @Transactional(readOnly = true)
+    fun findLowStock(
+        unitId: UUID,
+        threshold: BigDecimal
+    ): List<LowStockItem> {
+        return stocks.findLowStock(unitId, threshold)
     }
 
     private fun getStock(unitId: UUID, productId: UUID) =

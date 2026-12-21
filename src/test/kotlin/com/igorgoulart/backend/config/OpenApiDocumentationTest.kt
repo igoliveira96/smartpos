@@ -106,6 +106,9 @@ class OpenApiDocumentationTest {
             ),
             "/api/v1/units/{unitId}/sales/{saleId}/refund" to mapOf(
                 "post" to setOf("200", "400", "401", "403", "404", "409")
+            ),
+            "/api/v1/units/{unitId}/assistant/chat" to mapOf(
+                "post" to setOf("200", "400", "401", "403", "404", "500")
             )
         )
         val tags = document.path("tags").asSequence().map { it.path("name").asString() }.toSet()
