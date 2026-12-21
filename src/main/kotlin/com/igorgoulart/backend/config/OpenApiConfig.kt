@@ -29,7 +29,7 @@ class OpenApiConfig {
                     .title("SmartPOS API")
                     .version("v1")
                     .description(
-                        "API for SmartPOS authentication, users, roles, permissions, store units, products, stock, payment methods and sales. " +
+                        "API for SmartPOS authentication, users, roles, permissions, store units, products, stock, payment methods, sales and assistant. " +
                             "Protected operations require a Bearer access token. " +
                             "Administrative operations require the ADMIN role. " +
                             "Login, token renewal and logout do not require an access token."

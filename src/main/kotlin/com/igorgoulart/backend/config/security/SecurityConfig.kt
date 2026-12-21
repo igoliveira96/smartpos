@@ -127,6 +127,11 @@ class SecurityConfig {
                     "/api/v1/payment-methods/*"
                 ).hasRole("ADMIN")
 
+                it.requestMatchers(
+                    HttpMethod.POST,
+                    "/api/v1/units/*/assistant/chat"
+                ).hasRole("ADMIN")
+
                 it.anyRequest().denyAll()
             }
             .httpBasic { it.disable() }

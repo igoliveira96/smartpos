@@ -9,6 +9,10 @@ spring:
   application:
     name: SmartPOS
 
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+
   datasource:
     url: ${DB_URL}
     username: ${DB_USER}
