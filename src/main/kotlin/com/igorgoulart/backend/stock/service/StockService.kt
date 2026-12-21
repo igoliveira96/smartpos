@@ -72,6 +72,24 @@ class StockService(
         return stocks.findLowStock(unitId, threshold)
     }
 
+    @Transactional(readOnly = true)
+    fun findProductIdByName(
+        unitId: UUID,
+        productName: String
+    ): UUID {
+        val results = stocks
+            .findAllByUnitProductUnitIdAndUnitProductProductNameIgnoreCase(
+                unitId,
+                productName.trim()
+            )
+
+        require(results.size == 1) {
+            "Product not found or product name is ambiguous."
+        }
+
+        return results.single().unitProduct.product.id
+    }
+
     private fun getStock(unitId: UUID, productId: UUID) =
         stocks.findByUnitProductUnitIdAndUnitProductProductId(unitId, productId) ?: throw StockNotFoundException()
 }

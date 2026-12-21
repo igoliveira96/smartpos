@@ -32,7 +32,7 @@ class AssistantController(
     @Operation(
         operationId = "chatWithAssistant",
         summary = "Chat with the assistant",
-        description = "Answers a question in Portuguese using the available store data tools. Each request is independent. Requires the ADMIN role and an active unit assigned to the authenticated user."
+        description = "Answers a question in English using the available store data tools. Each request is independent. Requires the ADMIN role and an active unit assigned to the authenticated user."
     )
     @ApiResponses(value = [
         ApiResponse(responseCode = "200", description = "Assistant answer generated.",

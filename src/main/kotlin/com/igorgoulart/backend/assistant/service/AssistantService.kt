@@ -25,24 +25,35 @@ class AssistantService(
         val units = unitService.findByUserId(userId).units
 
         if (units.none { it.id == unitId && it.active }) {
-            throw AccessDeniedException("Unidade sem acesso")
+            throw AccessDeniedException("Access to the unit is denied.")
         }
 
         return chatClient.prompt()
             .system(
                 """
-                Você é o assistente do SmartPOS.
-                Utilize as ferramentas para consultar os dados da loja.
-                Responda em português.
-                Considere 5 unidades como limite padrão de estoque baixo.
-                Informe quando os dados estiverem indisponíveis.
+                You are the SmartPOS assistant.
+                Use the available tools to retrieve store data.
+                Always respond in English, regardless of the language of the user's message.
+                Use 5 units as the default low-stock threshold.
+                Inform the user when data is unavailable.
+
+                Use stock modification tools only when the user explicitly requests a stock movement.
+
+                Ask for the product name, quantity, or reason when necessary.
+
+                Report the result of the stock movement after the tool has executed.
                 """.trimIndent()
             )
             .user(message)
             .tools(stockTools)
-            .toolContext(mapOf("unitId" to unitId))
+            .toolContext(
+                mapOf(
+                    "unitId" to unitId,
+                    "userId" to userId
+                )
+            )
             .call()
             .content()
-            ?: "Não foi possível gerar uma resposta."
+            ?: "Unable to generate a response."
     }
 }

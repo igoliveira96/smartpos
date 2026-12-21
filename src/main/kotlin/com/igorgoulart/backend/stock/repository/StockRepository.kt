@@ -32,4 +32,10 @@ interface StockRepository : JpaRepository<Stock, UUID> {
         @Param("unitId") unitId: UUID,
         @Param("threshold") threshold: BigDecimal
     ): List<LowStockItem>
+
+    @EntityGraph(attributePaths = ["unitProduct", "unitProduct.product"])
+    fun findAllByUnitProductUnitIdAndUnitProductProductNameIgnoreCase(
+        unitId: UUID,
+        productName: String
+    ): List<Stock>
 }

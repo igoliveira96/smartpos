@@ -8,6 +8,6 @@ import jakarta.validation.constraints.Size
 data class AssistantRequest(
     @field:NotBlank
     @field:Size(max = 2000)
-    @field:Schema(description = "Question in natural language.", example = "Quais produtos estão com estoque abaixo de 5 unidades?")
+    @field:Schema(description = "Question in natural language.", example = "Which products have fewer than 5 units in stock?")
     val message: String
 )
